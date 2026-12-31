@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "media.subscription-backend@1 Input Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operation",
+    "site_id"
+  ],
+  "properties": {
+    "operation": {
+      "enum": [
+        "search",
+        "browse",
+        "rss_poll",
+        "health_probe"
+      ]
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "keywords": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "imdb_id": {
+      "type": "string",
+      "pattern": "^tt[0-9]{7,12}$"
+    },
+    "media_type": {
+      "enum": [
+        "all",
+        "movie",
+        "tv",
+        "music"
+      ],
+      "default": "all"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 0
+    }
+  }
+}

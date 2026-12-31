@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Upstream working cache & local user exports (never commit raw credentials or upstream clones)
+.cache/
+upstream-cache/
+local-exports/
+*.bin
+!plugins/pt-sites-pack/pack/sealed-rules.v1.bin
+*.pyd
+*.so
+*.cookie
+*.secret
+.env
+.env.*
+
+# Build artifacts
+/target/
+plugins/pt-api-adapters/bin/
+dist/
+build/
+*.ldplugin

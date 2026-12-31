@@ -1,0 +1,5917 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "org.exlany.pt-sites-pack",
+  "publisher_id": "org.exlany",
+  "version": "0.1.0",
+  "host_api_major": 1,
+  "metadata": {
+    "name": {
+      "zh": "PT 站点声明式配置包",
+      "en": "PT Sites Declarative Pack"
+    },
+    "description": {
+      "zh": "遵循 LanDrive Plugin Manifest v1 规范的纯声明式站源检索与订阅配置包，不含任何个人登录凭证与可执行代码。",
+      "en": "Pure declarative source lookup and subscription pack conforming to LanDrive Plugin Manifest v1, with zero embedded credentials or executable code."
+    },
+    "authors": [
+      "Exlany"
+    ],
+    "license": "Apache-2.0",
+    "icon": {
+      "kind": "svg",
+      "path": "assets/icon.svg"
+    }
+  },
+  "runtime": {
+    "kind": "declarative-pack",
+    "engine": "media-rule-engine@1",
+    "pack_kind": "pt-resource-pack@1",
+    "entry": "pack/site-pack.v1.json"
+  },
+  "features": [
+    {
+      "id": "subscription_source",
+      "display": {
+        "zh": "追剧站源",
+        "en": "Subscription Source"
+      },
+      "commercial": {
+        "kind": "free"
+      }
+    }
+  ],
+  "provides": [
+    {
+      "id": "media.subscription-backend@1",
+      "feature_id": "subscription_source",
+      "input_schema": "schemas/subscription-input.json",
+      "output_schema": "schemas/subscription-output.json",
+      "effect": "observe",
+      "error_codes": [
+        "auth_failed",
+        "rate_limited",
+        "upstream_unavailable",
+        "parse_error"
+      ]
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "config_schema": "schemas/config.json",
+  "contributions": [
+    {
+      "kind": "settings-help",
+      "id": "pack_guide",
+      "feature_id": "subscription_source",
+      "title": {
+        "zh": "配置说明",
+        "en": "Setup Guide"
+      },
+      "body": {
+        "zh": "在本机加密弹窗中填入个人访问凭证并勾选启用的站源后即可使用。本配置包仅包含只读规则，不保存任何个人凭证。",
+        "en": "Enter personal access credentials in the local encrypted prompt and select enabled sources before use. This pack contains read-only rules only and stores no personal credentials."
+      }
+    }
+  ],
+  "egress_allowlist": [
+    {
+      "domain": "0magnet.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "0magnet.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.abcproxy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.gd",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.is",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.so",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.torrentsbay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1337x.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "13city.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "13mag.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "16mag.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1czr17js.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1i89e71s.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "1ptba.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "3dvault.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "4gyma85b.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "4hedkwid.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "4thd.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "52pt.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "5dnq5vkq.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "5kdm8820.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "5mins.shop",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "5vv5ha0z.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "6p3fzz7t.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "720pier.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "8ggojnwu.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "8vney4ul.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9564k96l.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "97d.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9bwavvl6.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9e2bmuve.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9gwf1eio.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9jvv64kk.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "9mag.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "a.u3c3.life",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "abn.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "abnormal.ws",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "abroad.agsvpt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "abtorrents.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "abtorrents.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "acg.rip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "acrossthetasman.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aftershock-tracker.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aftershock-tracker.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aftershock.hu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aidoru-online.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aidoru-online.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aither.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "alabala.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "alpharatio.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "amigos-share.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "angel-of-liberty.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "anibelka.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "anibt.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animecove.moe",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animelayer.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animetorrents.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animetorrents.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animetosho.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animetosho.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animeworld.cx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "animez.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "anthelion.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "arab-torrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "arabicsource.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "archive.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "asiancinema.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "asiandvdclub.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "asnet.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "audiences.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "audionews.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "aussierul.es",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "avgv.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "azusa.wiki",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "back-ups.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bangumi.moe",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bb6rr3uh.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bearbit.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bearbit.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bearbit.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "beload.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "beload.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "best-core.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "best-torrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "beyond-hd.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bibliotik.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bigcore.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bigfangroup.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bilibili.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "binarybay.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bit-agent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bitbazis.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bitgamer.ch",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bithorlo.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bithumen.be",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bitporn.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bittorrentfiles.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bitturk.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bj-share.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bj-share.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "blra74eg.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bluebird-hd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bluetorrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bluraytracker.cz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "blutopia.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "blutopia.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "booktracker.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bookvault.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "borgzelle.borg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "brokenstones.is",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bt.etree.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bt.mdan.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "btmulu.live",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "btmulu.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "btmulu.work",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.fun",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.live",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.us",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "bwtorrents.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byar211x.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byr.pt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byrut.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byrutdb.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byrutgame.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byruthub.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "byrutor.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "c411.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "c411.tw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cangbao.ge",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "capybarabr.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "carp-hunter.hu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "carpt.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "catorrent.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "catorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cc.mypt.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cgpeers.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "chdbits.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cinemageddon.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cinemamovies.pl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cinematik.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "clearjav.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cliente.amigos-share.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "clmclm.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "club.hares.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "coastal-crew.bounceme.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "concertos.live",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "crabpt.vip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "crackingpatching.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "crazyspirits.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cspt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cusat.win",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cyanbug.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "cyclingarchive.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "czteam.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dajiao.cyou",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "damag.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "danishbits.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "danishbytes.art",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "danishbytes.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "danishbytes.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "danishbytes2.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dark-shadow.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dark-shadow.ml",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "darkfox.proxy-site.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "darkfox.proxy-site2.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "darkfox.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "darkfox.store",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "darkpeers.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dasunerwartete.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "datascene.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "datascene.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dbjh7j5s.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dbytes.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dedbit-new.dedbit.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "deildu.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "desitorrents.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "desitorrents.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "devil-torrents.pl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "diablotorrent.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dicmusic.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "digitalcore.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dirtybytes.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "discfan.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "draupnirr.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dreadvault.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dreamingtree.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ds-reloaded.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dstudio.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dubhe.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "duckboobee.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "dxp.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "e-hentai.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "e2ruwhkc.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "e8zdvd91.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ebb.la",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "eiga.moi",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "electro-torrent.pl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "emparadise.rs",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "empornium.sx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "emu-warez.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "emuwarez.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "emuwarez.it",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "en.metal-tracker.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "estone.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "et8.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ex-torrenty.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "executeorder66.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "exitorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "exkinoray.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "explosiv-world.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extratorrent.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "extremebits.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "f108jg09.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "f1gp.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "f1gp.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "f2cwrflq.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "fappaizuri.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "fearnopeer.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "femdomcult.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "file-tracker.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "fileiplay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "filelist.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "filemood.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "finelite.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "flood.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "forums.mvgroup.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "freecztorrent.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "freetmd.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "futuretorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "fuzer.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "g6dvq6ii.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "gainbound.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "gaytracker.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "gemini-tracker.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "generation-free.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "generation-free.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "gigatorrents.ws",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "girotorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "greatposterwall.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "greekseeders.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "h-o-d.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hawke.uno",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-czech.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-olimpo.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-only.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-space.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-torrents.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-torrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hd-torrents.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdarea.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdatmos.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdbao.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdchina.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdchina.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdcity.city",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdcity.leniter.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdcity.work",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdcity4.leniter.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdf.world",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdfans.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdfun.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdgalaktik.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdhome.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdolimpo.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdpt.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdsky.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdtime.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdtorrents.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdts.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdturk.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdturk.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdvbits.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdvideo.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdwing.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hdzero.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hebits.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hellashut.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hellashut.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hellenic-hd.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "helltorrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "herobit.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hhan.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hhanclub.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hhanclub.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "homiehelpdesk.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hspt.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "hudbt.hust.edu.cn",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "huntorrent.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "huntorrent.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "huntorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "i5s2o6zc.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "icetorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "icetracker.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ihdbits.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ilcorsaroblu.online",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ilcorsaroblu.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ildragonero2.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "immortuos.life",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "infinityhd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "infire.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "iptorrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "is290ll2.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "itatorrents.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "iwnczqz9.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "jme-reunit3d.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "jme-reunit3d.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "jpopsuki.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "jptv.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "jptv4.us",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "k1dmgrpo.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kamept.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "karagarga.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kat.how",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kat.li",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kat.root.yt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "katcr.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "katcr.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kattracker.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kick4ss.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass-kat.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass.gg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass.sh",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass.torrentsbay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickass.ws",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasshydra.dev",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasskat.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasst.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrent.cr",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.abcproxy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.bz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.id",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kickasstorrents.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kiko51u8.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinoradiomagia.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinozal-guru.appspot.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinozal-tv.appspot.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinozal.guru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinozal.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kinozal.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kisssub.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kkat.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kkickass.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "krazyzone.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kufei.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "kufirc.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "last-torrents.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lastfiles.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lat-team.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "learnflakes.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "leaves.red",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "leech24.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "legacyhd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lemonhd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "leo-test.store",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lesaloonv2-0.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lesaloonv2-0.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lesaloonv2-0.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "letseed.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "libranet.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.abcproxy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.torrentsbay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "limetorrents.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "linuxtracker.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "locadora.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "locadora.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "longpt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "looptorrent.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "losslessclub.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lp-bits.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lst.gg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "lsv3.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "luminarr.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "m0m0m0m.mnmnmnmnmn.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "m0m0m1m.mnmnmnmnmn.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "m31770xb.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "madsrevolution.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magico.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magico.fun",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magico.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magico.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magico.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magnetcatcat.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "magnetz.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "majomparade.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "majomparade.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "malayabits.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "matrixworld.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mazepa.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "megapeer.vip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mel.selezen.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "metal.iplay.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "metal.stream.bike",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "metalguru.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "midnightscene.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mikanani.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "milkie.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "miobt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mirrorbay.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mma-torrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mnvv2.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "monikadesign.uk",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mousebits.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mpellas.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mpm8gwt5.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mua.xloli.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "musebootlegs.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mwesytgm.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "mycarpathians.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "myfunzone.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "myporn.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "myxz.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "n2cklec9.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "na.hdkylin.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nanyangpt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ncore.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ncore.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nebulance.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nekobt.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nethd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "new-retro.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "new-team.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "new.qingwa.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "newheaven.nl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "newinsane.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "newstudio.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nexushd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nightbloom.cx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nipponsei.minglong.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nirvana.li",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "njtupt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nnm-club.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nnm-club.name",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nnmclub.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nobs.rawsmoke.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nordicbytes.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nordicq.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nordicq.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nordicq.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nostradamus.foo",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.black-mirror.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.ind-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.iss.ink",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.land",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.media",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.mom",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.proxyportal.fun",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.proxyportal.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.root.yt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.uk-unblock.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.uk-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.unblocked.bar",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.unblocked.casa",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "nyaa.wiki",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ofp2vaxq.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "oldgreektracker.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "oldtoons.world",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "onejav.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "onlyencodes.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "open.cd",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "open.selezen.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "open.selezen.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "opensharing.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "orpheus.network",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "our.kelu.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ourbits.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "oxtorrent.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "p.t-baozi.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pandacd.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pandapt.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "parabellumhd.cx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "party-tracker.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pc-torrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pc-torrent.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pc-torrents.games",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "peeratiko.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "peergarden.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "peers.fm",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "phoenixproject.app",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pirate-proxy.ink",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pirate-proxy.page",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratebay.live",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratebay.party",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratebayo3klnzokct3wt5yyxb2vpebbuyjl7m623iaxmqhsd52coid.tor2web.link",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratebayo3klnzokct3wt5yyxb2vpebbuyjl7m623iaxmqhsd52coid.tor2web.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratebayproxy.live",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratenow.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pirateproxylive.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piratetoday.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "playlet.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "playletpt.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "plugintorrent.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "podzemlje.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "polishtorrent.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "polishtracker.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornolab.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornolab.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornolab.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornotorrent.com.br",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornotorrent.net.br",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pornrips.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "portail.pepetorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "portugas.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "proaudiotorrents.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "projekt.dark-shadow.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "proporno.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "proxifiedpiratebay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "prxy.digitalcore.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.0ff.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.2xfree.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.521.best",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.541542.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.agsvpt.cn",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.aling.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.btschool.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.cdy.skin",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.daxiangjiao.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.eastgame.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.ecust.pp.ua",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.gtk.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.gtkpw.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.hd4fans.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.hdbd.us",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.hdclone.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.hdclone.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.itzmx.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.keepfrds.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.lajidui.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.luckpt.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.muxuege.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.novahd.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.sjtu.edu.cn",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.soulvoice.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.tey.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.upxin.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.vclib.online",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.xingyungept.cn",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.xingyungept.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.ying.us.kg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pt.yinghuapt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptcafe.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptchdbits.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptchina.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pte.nu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pterclub.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pterclub.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptfans.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptfiles.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptlao.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptlgs.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptsbao.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptvicomo.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ptzone.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "punck-tracker.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pussytorrents.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "pwtorrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "q2sv0ekc.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "qingwapt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "r0k3t.li",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "r3vuk.wtf",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "racing4everyone.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "racing4everyone.jp",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "racing4us.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "raingfh.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.torrentsbay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rarbg.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rastastugan.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "red-angel.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "reelflix.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "reelflix.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "retro-movies.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "retroflix.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "retroflix.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rgfootball.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rintor.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "riper.online",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "riperam.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rocket-hd.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rotorrent.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rousi.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rss.torrentleech.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rustorka.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.ind-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.is",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.proxyportal.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.root.yt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.uk-unblock.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.uk-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.unblocked.bar",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.unblocked.monster",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rutor.unblocked.rest",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rx0tw4ow.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rxc3rcm0.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "s1.selezen.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "s215j3wt.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sagmire.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "samaritano.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sapibr.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sbpt.link",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "scenefz.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sdy0uwpl.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "seatracker.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "seatracker.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "secret-cinema.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "seedcore.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "seedfile.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "seedpool.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "selezen.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "selezen.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sewerpt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sextorrent.myds.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "shadow-hd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "shadow.vip3ra.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "shadowbit.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "share.dmhy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "share.ilolicon.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "shareisland.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sharkibox.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sharkpt.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "showrss.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "si-qi.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "siambit.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "skidrowrepack.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "skipthecommercials.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "skipthecommericals.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sktorrent.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sktorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "skyeysnow.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sor-next.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sor-next.tk",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sor-next.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sosulka.bosk.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sosulki.bosk.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sosulki.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sosulki.hlom.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "speedapp.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "speedmaster-hd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sportscora.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sportscult.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sportz247.bar",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "springsunday.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ssl.bootytape.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "staging-68d548c5bd4.c411.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "star-space.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "stellarwinds.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sukebei.nyaa.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sukebei.nyaa.mom",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sukebei.nyaa.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sukebei.nyaa.wiki",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "superbits.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "superbits.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "swarmazon.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "t-rb.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "t.ceskeforum.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "t.tosky.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "t1csr304.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tapochek.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tasmanit.es",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tc-boxing.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tctg.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tctg.pm",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "teamctgame.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "teamctgame.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "teamhd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "teamos-hkrg.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "teamos.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tfa.tf",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thaibit.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "the-brothers.bounceme.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "the-new-fun.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "the-new-fun.spdns.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "the-torrent-trader.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "the.rarbg.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thebyrut.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thecrazyones.hopto.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theempire.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thegeeks.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thehiddenbay.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thekat.app",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thekat.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thekat.nz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thekat.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thekitchen.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theldu.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theldu.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "themixingbowl.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theoccult.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theoldschool.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.host",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.party",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay.zone",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay0.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thepiratebay10.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theplace.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "therar.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "therarbg.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "therarbg.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "theshow.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thevault.click",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thewordmusic.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "thorhub.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tjupt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tlz.digital",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tlzdigital.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tmb.dj",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tmghub.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tmpt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tocashare.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tocashare.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyo-tosho.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.ind-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.proxyportal.fun",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.proxyportal.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.uk-unblock.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.uk-unblock.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.unblocked.bar",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.unblocked.monster",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tokyotosho.unblocked.rest",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torkitty.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tormac.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-explosiv.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-explosiv.hopto.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-explosiv.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-turk.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-turk.de",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent-turk.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent.ai",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent.by",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent.desi",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent.lt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent.unionfansub.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent9.la",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent9.li",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent9.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent9.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrent911.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentclaw.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentclaw.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownload.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownload.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownload.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentdownloads.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenteros.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentgalaxy.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentgalaxy.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentgalaxy.online",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentgalaxy.space",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentheaven.myfqdn.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenting.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentlite.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentmasters.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentmasters.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentmasters.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome264.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome265.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome266.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome267.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome268.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome269.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome270.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome271.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome272.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome273.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome274.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome275.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome276.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome277.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome278.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrentsome279.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip244.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip245.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip246.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip247.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip248.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip249.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip250.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip251.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip252.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip253.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip254.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip255.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip256.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip257.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip258.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "torrenttip259.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "totheglory.im",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.monster",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.party",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.re",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.surf",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb.wtf",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb25.ukpass.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tpb29.ukpass.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.0day.community",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.0day.kiev.ua",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.btnext.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.czech-server.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.hqmusic.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.milnueve.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.novahd.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.shakaw.com.br",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.teamflix.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "tracker.vietmediaf.store",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trackerformers.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trackermk.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trackerprxy.dirtybytes.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trackerzero.it",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "traht.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trb.archivebay.online",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trb.t-pb.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trb.themirror.wiki",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trelas.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trellas.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trellas.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "trellas.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ttaazc7h.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "turkseed.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "turkseed.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "turktorrent.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "turktorrent.us",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u001.25img.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u002.25img.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u003.25img.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u2.dmhy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u3c3.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u3c3.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u3c3u3c3.u3c3u3c3u3c3.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u5m2egbz.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "u7ngg047.8800591.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "uator.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ubits.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "uindex.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ultrabits.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ultrahd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "unbreakable5.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "unlockedpiratebay.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "upload.cx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "upscalevault.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "use.selezen.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "usefultrash.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "utp.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "uwq75nok.8800593.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "uztracker.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "uztracker.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "v3x.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "v3x.tw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "v4.torrentleech.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "v6.nexushd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vault-network.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vidlox.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "viz6kiod.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vsthouse.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vsthouse.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vstorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vsttorrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vsttorrentz.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vultu.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "vzaqptv7.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "w-o-t.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "white-angel.hu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "wikibox.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "wintersakura.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "wjn8xe3u.8800592.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "workino.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "world-in-hd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "world-of-tomorrow.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "worldivx.rocks",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "wotreworked.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww1-darkfox.officiel.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww1-darkfox.officiel.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww1.darkfox.run",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww1.fit",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww1.torrent9.fm",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww2-darkfox.officiel.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww2.torrent9.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ww3-darkfox.officiel.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www-darkfox.officiel.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.52btbt.icu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.52movie.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.agsvpt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.animelayer.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.anirena.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.arabafenice.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.arabp2p.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.arabp2p.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.asmrpt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.beitai.pt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.bittorrentfiles.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.blueroms.ws",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btarg.com.ar",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.asia",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.beauty",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.cfd",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.cyou",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.digital",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.help",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.btmulu.quest",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.bwtorrents.life",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.bwtorrents.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.cathode-ray.tube",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.cgpeers.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.cinematik.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.comicat.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.crazyspirits.ca",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.crazyspirits.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.crnaberza.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.darkfox.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.darkfox4.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.darkfox6.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.dedbit.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.docspedia.world",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.dragonhd.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.empornium.is",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.empornium.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.empornium.sx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.fano.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.fappaizuri.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.freebfg.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.freejavtorrent.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.funfile.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.fuzer.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.fuzer.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.gamegamept.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.gay-torrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.gaytor.rent",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.gaytorrent.ru",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.haidan.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.haidan.video",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.happyfappy.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.happyfappy.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hawke.uno",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hdarea.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hdarea.co",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hddolby.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hdkyl.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.hitpt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.htpt.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.icc2022.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.icetorrent.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ilcorsaroblu.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ilcorsaroblu.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.immortuos.life",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.indietorrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.joyhd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.kickasstorrents.do",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.last-torrents.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.lastfiles.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.limetorrents.fun",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.limetorrents.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.linkomanija.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.magnetdownload.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.mojblink.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.momentpt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.morethantv.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.musebootlegs.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.musopia.vip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.myanonamouse.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.myspleen.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.myxz.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.myxz.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.nicept.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.okpt.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.oshen.win",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.oxtorrent.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.p2pbg.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pixelcove.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pornorip.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pornotorrent.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pornxlab.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.protege-liens.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pthome.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ptlover.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ptlsp.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ptorrents.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.ptskit.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.pttime.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.qingwapt.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.racingfor.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.rantop.my",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.rantop.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.rantop.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.retrotoon.world",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.rintor.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.scene-rush.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.scene-rush.pt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.scenefz.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.scenetime.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.seedfile.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.seedfile.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.selezen.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.selezen.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.selezen.site",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.selezen.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.sexy-pics.us",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.shanaproject.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.siambit.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.site-torrent.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.site-torrent.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.skyey2.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.stageabove.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tangpt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.teamos-hkrg.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.teamos.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tleechreload.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tlgetin.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tokyopt.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tokyotosho.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tokyotosho.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tornado.si",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent-p2p.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent-p2p.my",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent-site.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent-site.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent-site.my",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent.onl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.club",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.fi",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.fm",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.gg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.is",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.pl",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrent9.zone",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentbd.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentbd.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentbd.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentdd.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentdownload.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentdownloads.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentdownloads.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentdownloads.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentheaven.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrenthr.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.app",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.best",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.cam",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.ink",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.io",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.lol",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.red",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.tv",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentkitty.vip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentleech.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentleech.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentleech.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.torrentmac.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.trackerpmr.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.trancetraffic.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.tribalmixes.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.u-torrents.ro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.uhddolby.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.unlimitz.biz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.yemapt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.yggreborn.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www.yhpp.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www5.torrent9.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www6.torrent9.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "www7.torrent9.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "x1337x.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "x1337x.eu",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "x1337x.se",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "x1337x.ws",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xbt.puntotorrent.ch",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xbt.puntotorrent.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xdypt.vip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xingtan.one",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xingwan.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xjlv7dn5.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xrzocy76.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xtremebytes.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xtremewrestlingtorrents.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xwt-classics.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxclub.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxclub.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxclub.to",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxtor.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxtor.info",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "xxxtor.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yaeicoft.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yggrasil.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.ag",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.am",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.bz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.gg",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.lt",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.mrunblock.bond",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.mx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.ninjaproxy1.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.nocensor.cloud",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.proxyninja.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.proxyninja.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.pw",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.torrentbay.st",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.torrentsbay.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.unblockit.download",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yts.unblockninja.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ytxwhdnw.529075.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "yu-scene.net",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zamunda.life",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zamunda.rip",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zappateers.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ziyftoa6.529076.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zmpt.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "znth.cx",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zootoons.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zr2pgx8x.8800594.xyz",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "ztracker.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zxxclub.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    }
+  ],
+  "credentials_required": [
+    {
+      "purpose": "site_auth",
+      "kind": "api_key_or_cookie",
+      "scope": "space_subject",
+      "inject_slot": "header_or_cookie"
+    }
+  ],
+  "resources": {
+    "max_pack_bytes": 4194304,
+    "max_response_bytes": 4194304,
+    "max_parse_ms": 500,
+    "min_interval_ms": 3000
+  }
+}

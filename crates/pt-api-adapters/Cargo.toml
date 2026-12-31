@@ -1,0 +1,26 @@
+[package]
+name = "landrive-plugin-pt-api-adapters"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Clean-room managed native process plugin providing L2/L3 specialized PT API adapters for LanDrive"
+publish = false
+
+[[bin]]
+name = "landrive-plugin-pt-api-adapters"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+percent-encoding = "2.3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+url = "2.5"
+webpki-roots = "0.26"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[lints]
+workspace = true

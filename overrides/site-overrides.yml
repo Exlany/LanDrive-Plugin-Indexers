@@ -1,0 +1,17 @@
+# Local per-site declarative overrides layered on top of upstream Jackett Cardigann YAML.
+# Keep this table strictly minimal: only verified single-site tweaks, never credentials.
+schema_version: 1
+sites:
+  hdsky:
+    reason: "HDSky POST download endpoint requires a same-origin Referer header."
+    cardigann_patch:
+      download:
+        headers:
+          Referer:
+            - "{{ .Config.sitelink }}torrents.php"
+  xingyung:
+    reason: "Include the verified mirror domain alongside the upstream primary origin."
+    cardigann_patch:
+      links:
+        - https://pt.xingyungept.org/
+        - https://pt.xingyungept.cn/

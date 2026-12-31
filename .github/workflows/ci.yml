@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  validate:
+    name: Test, Validate Pack & Redlines
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Run unit tests
+        run: uv run pytest
+
+      - name: Validate and audit all declarative site rules offline
+        run: uv run --locked landrive-pt-sites validate --pack-dir plugins/pt-sites-pack/pack --audit-rules
+
+      - name: Verify native adapter manifests and schemas match sites.v1.json
+        run: uv run python scripts/sync_native_adapters.py --check
+
+      - name: Run static redline and privacy leak checks
+        run: uv run python scripts/check_redlines.py --repo-root . --check-git-commits
+
+      - name: Check whitespace and conflict markers
+        run: git diff --check
+
+  rust:
+    name: Rust Format, Clippy & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Rust unit and integration tests
+        run: cargo test --workspace
+
+      - name: Verify release build target digest stamping and egress parity
+        run: |
+          cargo build --release -p landrive-plugin-pt-api-adapters
+          tmp_dir="$(mktemp -d)"
+          cp plugins/pt-api-adapters/landrive.plugin.json "$tmp_dir/core.plugin.json"
+          cp plugins/pt-api-adapters-ext/landrive.plugin.json "$tmp_dir/ext.plugin.json"
+          python3 scripts/stamp_native_targets.py \
+            --manifest "$tmp_dir/core.plugin.json" \
+            --manifest "$tmp_dir/ext.plugin.json" \
+            --sites plugins/pt-api-adapters/sites.v1.json \
+            --target "linux:x86_64:target/release/landrive-plugin-pt-api-adapters" \
+            --stamp --verify --verify-egress
+          rm -rf "$tmp_dir"

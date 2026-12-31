@@ -1,0 +1,274 @@
+name: Weekly Sealed Pack Sync
+
+on:
+  schedule:
+    # Monday 04:30 Asia/Shanghai (UTC+8) = Sunday 20:30 UTC
+    - cron: "30 20 * * 0"
+  workflow_dispatch:
+    inputs:
+      key_id:
+        description: "Key ID embedded in the LDPK1 header (e.g. k1)"
+        required: false
+        type: string
+        default: "k1"
+      force:
+        description: "Force re-encryption even when plaintext_sha256 is unchanged"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Run build and full verification gates without committing or pushing to main"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-sealed-sync
+  cancel-in-progress: false
+
+jobs:
+  sync_sealed_pack:
+    name: Sync & Encrypt Private Rules Pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required repository secrets
+        id: secrets_check
+        env:
+          HAS_PRIVATE_REPO: ${{ secrets.PRIVATE_SOURCE_REPO != '' }}
+          HAS_PRIVATE_TOKEN: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN != '' }}
+          HAS_SEALED_DEK: ${{ secrets.INDEXERS_SEALED_DEK_B64 != '' }}
+        run: |
+          missing=""
+          if [ "$HAS_PRIVATE_REPO" != "true" ]; then
+            missing="${missing} PRIVATE_SOURCE_REPO"
+          fi
+          if [ "$HAS_PRIVATE_TOKEN" != "true" ]; then
+            missing="${missing} PRIVATE_SOURCE_READ_TOKEN"
+          fi
+          if [ "$HAS_SEALED_DEK" != "true" ]; then
+            missing="${missing} INDEXERS_SEALED_DEK_B64"
+          fi
+          if [ -n "$missing" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Weekly Sealed Pack Sync — Skipped"
+              echo ""
+              echo "Required Actions Secrets are not yet configured:${missing}."
+              echo "Skipping sealed pack sync cleanly with zero repository changes."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "Required Actions Secrets not configured (${missing# }); skipping cleanly."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "Required Actions Secrets are configured."
+          fi
+
+      - name: Checkout public repository
+        if: steps.secrets_check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout private rules source (read-only)
+        if: steps.secrets_check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.PRIVATE_SOURCE_REPO }}
+          token: ${{ secrets.PRIVATE_SOURCE_READ_TOKEN }}
+          path: .private-src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Stage private source into RUNNER_TEMP and remove workspace clone
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          stage_dir="$RUNNER_TEMP/private-source-stage"
+          rm -rf "$stage_dir"
+          mkdir -p "$stage_dir"
+          if [ ! -d ".private-src/sites" ]; then
+            rm -rf .private-src
+            echo "error: private source repository missing required sites/ directory" >&2
+            exit 1
+          fi
+          cp -R .private-src/sites "$stage_dir/sites"
+          if [ -d ".private-src/overrides" ]; then
+            cp -R .private-src/overrides "$stage_dir/overrides"
+          fi
+          if [ -f ".private-src/config.json" ]; then
+            cp .private-src/config.json "$stage_dir/config.json"
+          fi
+          rm -rf .private-src
+
+      - name: Set up Python
+        if: steps.secrets_check.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        if: steps.secrets_check.outputs.configured == 'true'
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install locked Python dependencies
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: uv sync --locked
+
+      - name: Set up Rust toolchain
+        if: steps.secrets_check.outputs.configured == 'true'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Sync private rules into sealed-rules.v1.bin
+        id: sealed_sync
+        if: steps.secrets_check.outputs.configured == 'true'
+        env:
+          INDEXERS_SEALED_DEK_B64: ${{ secrets.INDEXERS_SEALED_DEK_B64 }}
+          KEY_ID: ${{ inputs.key_id || 'k1' }}
+          FORCE_REENCRYPT: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+          stage_dir="$RUNNER_TEMP/private-source-stage"
+          summary_file="$RUNNER_TEMP/sealed-sync-summary.json"
+          args=(
+            sealed-pack sync-private
+            --private-source-dir "$stage_dir"
+            --pack-dir plugins/pt-sites-pack/pack
+            --dek-env INDEXERS_SEALED_DEK_B64
+            --key-id "$KEY_ID"
+            --summary-out "$summary_file"
+          )
+          if [ "$FORCE_REENCRYPT" = "true" ]; then
+            args+=(--force)
+          fi
+          uv run landrive-pt-sites "${args[@]}"
+          rm -rf "$stage_dir"
+
+          python3 - "$summary_file" "$GITHUB_OUTPUT" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          summary = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          with Path(sys.argv[2]).open("a", encoding="utf-8") as out:
+              out.write(f"changed={'true' if summary.get('changed') else 'false'}\n")
+              out.write(f"skipped_reencryption={'true' if summary.get('skipped_reencryption') else 'false'}\n")
+              out.write(f"no_op_empty_initial={'true' if summary.get('no_op_empty_initial') else 'false'}\n")
+              out.write(f"sealed_site_count={int(summary.get('sealed_site_count', 0))}\n")
+              out.write(f"key_id={summary.get('key_id') or ''}\n")
+              out.write(f"plaintext_sha256={summary.get('plaintext_sha256') or ''}\n")
+              out.write(f"commit_message={summary.get('commit_message') or ''}\n")
+          PY
+
+      - name: Verify changed paths against strict sealed-sync whitelist
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          uv run landrive-pt-sites sealed-pack check-changed-paths --repo-root .
+          if [ -n "$(git status --porcelain -- extra-sites plugins/pt-sites-pack/pack/site-pack.v1.json)" ]; then
+            echo "error: weekly sealed sync must never modify extra-sites/ or site-pack.v1.json" >&2
+            exit 1
+          fi
+
+      - name: Run Python unit tests
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: uv run pytest
+
+      - name: Validate declarative site pack (keyless and full decryption)
+        if: steps.secrets_check.outputs.configured == 'true'
+        env:
+          INDEXERS_SEALED_DEK_B64: ${{ secrets.INDEXERS_SEALED_DEK_B64 }}
+        run: |
+          set -euo pipefail
+          uv run landrive-pt-sites validate --pack-dir plugins/pt-sites-pack/pack
+          uv run landrive-pt-sites validate --pack-dir plugins/pt-sites-pack/pack --dek-env INDEXERS_SEALED_DEK_B64 --audit-rules
+
+      - name: Run static redline and privacy leak checks (pre-commit)
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: uv run python scripts/check_redlines.py --repo-root . --check-git-commits
+
+      - name: Run Rust format, clippy, and unit tests
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets -- -D warnings
+          cargo test --workspace
+
+      - name: Check whitespace and conflict markers
+        if: steps.secrets_check.outputs.configured == 'true'
+        run: git diff --check
+
+      - name: Commit and push directly to main when sealed pack changed
+        if: >-
+          steps.secrets_check.outputs.configured == 'true'
+          && steps.sealed_sync.outputs.changed == 'true'
+          && inputs.dry_run != true
+        env:
+          COMMIT_MESSAGE: ${{ steps.sealed_sync.outputs.commit_message }}
+          WORKFLOW_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$WORKFLOW_REF" != "refs/heads/main" ]; then
+            echo "error: refusing direct push to main from non-main ref; use dry_run=true on feature branches" >&2
+            exit 1
+          fi
+          if [ -z "$COMMIT_MESSAGE" ]; then
+            echo "error: missing neutral commit message for sealed pack update" >&2
+            exit 1
+          fi
+
+          uv run landrive-pt-sites sealed-pack check-changed-paths --repo-root .
+
+          paths_to_stage=()
+          for candidate in \
+            plugins/pt-sites-pack/pack/sealed-rules.v1.bin \
+            plugins/pt-sites-pack/pack/site-pack.manifest.json \
+            plugins/pt-sites-pack/landrive.plugin.json; do
+            if [ -f "$candidate" ]; then
+              paths_to_stage+=("$candidate")
+            fi
+          done
+
+          git add -- "${paths_to_stage[@]}"
+          if git diff --cached --quiet; then
+            echo "No staged changes after whitelist check; skipping commit and push."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$COMMIT_MESSAGE"
+
+          uv run python scripts/check_redlines.py --repo-root . --check-git-commits
+          git push origin HEAD:main
+
+      - name: Write neutral step summary
+        if: steps.secrets_check.outputs.configured == 'true'
+        env:
+          CHANGED: ${{ steps.sealed_sync.outputs.changed }}
+          SKIPPED_REENCRYPTION: ${{ steps.sealed_sync.outputs.skipped_reencryption }}
+          NO_OP_EMPTY_INITIAL: ${{ steps.sealed_sync.outputs.no_op_empty_initial }}
+          SEALED_SITE_COUNT: ${{ steps.sealed_sync.outputs.sealed_site_count }}
+          KEY_ID: ${{ steps.sealed_sync.outputs.key_id }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          {
+            echo "## Weekly Sealed Pack Sync Summary"
+            echo ""
+            echo "- Changed: \`${CHANGED}\`"
+            echo "- Skipped re-encryption: \`${SKIPPED_REENCRYPTION}\`"
+            echo "- Empty initial no-op: \`${NO_OP_EMPTY_INITIAL}\`"
+            echo "- Sealed site count: \`${SEALED_SITE_COUNT}\`"
+            echo "- Key ID: \`${KEY_ID}\`"
+            echo "- Dry run: \`${DRY_RUN}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Always clean up private staging artifacts
+        if: always()
+        run: rm -rf .private-src "$RUNNER_TEMP/private-source-stage" "$RUNNER_TEMP/sealed-sync-summary.json"

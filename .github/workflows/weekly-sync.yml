@@ -1,0 +1,113 @@
+name: Weekly Jackett Upstream Sync
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Optional Jackett git ref (commit SHA, tag, or branch)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-jackett-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync Jackett Upstream & Open PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: Sync Jackett Cardigann upstream definitions with extra-sites overlay
+        env:
+          SYNC_REF: ${{ inputs.ref }}
+        run: |
+          if [ -n "$SYNC_REF" ]; then
+            uv run landrive-pt-sites sync-upstream \
+              --profile all \
+              --extra-sites-dir extra-sites \
+              --output-dir plugins/pt-sites-pack/pack \
+              --cache-dir .cache/upstream-cache \
+              --ref "$SYNC_REF"
+          else
+            uv run landrive-pt-sites sync-upstream \
+              --profile all \
+              --extra-sites-dir extra-sites \
+              --output-dir plugins/pt-sites-pack/pack \
+              --cache-dir .cache/upstream-cache
+          fi
+          rm -rf .cache/upstream-cache
+
+      - name: Verify extra-sites overlay directory is untouched
+        run: |
+          if [ -n "$(git status --porcelain -- extra-sites)" ]; then
+            echo "error: weekly sync must never modify extra-sites/" >&2
+            git status --porcelain -- extra-sites >&2
+            exit 1
+          fi
+
+      - name: Run unit tests
+        run: uv run pytest
+
+      - name: Validate declarative site pack
+        run: uv run landrive-pt-sites validate --pack-dir plugins/pt-sites-pack/pack
+
+      - name: Run static redline and privacy leak checks
+        run: uv run python scripts/check_redlines.py --repo-root . --check-git-commits
+
+      - name: Check whitespace and conflict markers
+        run: git diff --check
+
+      - name: Check for tracked changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open pull request with synced site pack
+        if: steps.changes.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: main
+          branch: chore/weekly-jackett-sync
+          delete-branch: true
+          commit-message: "chore(pt-sites-pack): sync Jackett Cardigann upstream definitions"
+          title: "chore(pt-sites-pack): weekly Jackett upstream site pack sync"
+          body: |
+            Automated weekly synchronization of open-source Jackett Cardigann definitions merged with local `extra-sites/` overlay rules and `overrides/site-overrides.yml` (`extra-sites/` is read-only and never overwritten by weekly sync).
+
+            ### Verification
+            - `uv run pytest`
+            - `uv run landrive-pt-sites validate --pack-dir plugins/pt-sites-pack/pack`
+            - `uv run python scripts/check_redlines.py --repo-root . --check-git-commits`
+            - `git diff --check`
+
+            Please review the updated site pack catalog, manifest digest, and synchronized `egress_allowlist` before merging.

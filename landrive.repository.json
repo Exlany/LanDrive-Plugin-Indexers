@@ -1,0 +1,48 @@
+{
+  "repository_version": 1,
+  "repository_id": "org.exlany.landrive-pt-sites",
+  "name": {
+    "en": "LanDrive PT Sites Pack & Specialized API Adapters",
+    "zh-Hans": "LanDrive PT 站源配置包与专用 API 适配器"
+  },
+  "description": {
+    "en": "Independent PT tracker plugin repository conforming to LanDrive Plugin Manifest v1, providing the declarative site resource pack and two pure Rust managed native process plugins covering 15 specialized tracker APIs within the host 8-domain egress limit.",
+    "zh-Hans": "遵循 LanDrive Plugin Manifest v1 规范的独立 PT 站源插件仓库，提供声明式站源配置包与两款纯 Rust 受管原生 API 适配器插件（每包均满足宿主 <= 8 出口域名上限，合计覆盖 15 个专用协议站点）。"
+  },
+  "groups": [
+    {
+      "id": "subscriptions",
+      "name": {
+        "en": "Subscription Sources",
+        "zh-Hans": "追剧与订阅来源"
+      },
+      "description": {
+        "en": "Declarative site resource packs and pure Rust managed native API adapters providing media.subscription-backend@1.",
+        "zh-Hans": "提供 media.subscription-backend@1 能力的声明式站源配置包与纯 Rust 受管原生 API 适配器。"
+      }
+    }
+  ],
+  "plugins": [
+    {
+      "plugin_id": "org.exlany.pt-sites-pack",
+      "path": "plugins/pt-sites-pack",
+      "groups": [
+        "subscriptions"
+      ]
+    },
+    {
+      "plugin_id": "org.exlany.pt-api-adapters",
+      "path": "plugins/pt-api-adapters",
+      "groups": [
+        "subscriptions"
+      ]
+    },
+    {
+      "plugin_id": "org.exlany.pt-api-adapters-ext",
+      "path": "plugins/pt-api-adapters-ext",
+      "groups": [
+        "subscriptions"
+      ]
+    }
+  ]
+}

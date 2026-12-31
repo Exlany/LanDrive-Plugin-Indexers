@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "media.subscription-backend@1 Output Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "items"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ok",
+        "auth_failed",
+        "rate_limited",
+        "unreachable",
+        "parse_error"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "size_bytes",
+          "seeders"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seeders": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "leechers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "download_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "upload_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "hit_and_run": {
+            "type": "boolean"
+          },
+          "imdb_id": {
+            "type": "string",
+            "pattern": "^tt[0-9]{7,12}$"
+          }
+        }
+      }
+    }
+  }
+}

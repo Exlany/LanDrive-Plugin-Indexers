@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "catalog_kind": "pt-api-adapters-sites@1",
+  "sites": [
+    {
+      "site_id": "colapt",
+      "display_name": "ColaPT",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "nexusphp_html_specialized",
+      "api_base_url": "https://colapt.org",
+      "web_base_url": "https://colapt.org",
+      "alternate_domains": [
+        "www.colapt.org"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/torrents.php",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "search",
+          "imdb": "search",
+          "page": "page",
+          "page_index_base": 0,
+          "category": "cat",
+          "sort": "sort",
+          "search_area_param": "search_area",
+          "search_area_keyword": "0",
+          "search_area_imdb": "4",
+          "static_params": {
+            "incldead": "0"
+          }
+        },
+        "html_parser_variant": "nexusphp_table",
+        "hybrid_json_fallback": true
+      },
+      "auth": {
+        "slot": "pt.colapt.credentials",
+        "requirement": "cookie_or_api_key",
+        "mode": "api_key_or_cookie",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "haidan",
+      "display_name": "HaiDan",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "nexusphp_html_specialized",
+      "api_base_url": "https://www.haidan.cc",
+      "web_base_url": "https://www.haidan.cc",
+      "alternate_domains": [
+        "www.haidan.video"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/torrents.php",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "search",
+          "imdb": "search",
+          "page": "page",
+          "page_index_base": 0,
+          "category": "cat",
+          "sort": "sort",
+          "search_area_param": "search_area",
+          "search_area_keyword": "0",
+          "search_area_imdb": "4",
+          "static_params": {
+            "incldead": "0"
+          }
+        },
+        "html_parser_variant": "haidan_grouped",
+        "hybrid_json_fallback": false
+      },
+      "auth": {
+        "slot": "pt.haidan.credentials",
+        "requirement": "cookie",
+        "mode": "cookie_only"
+      },
+      "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "hdarea",
+      "display_name": "HDArea",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "nexusphp_html_specialized",
+      "api_base_url": "https://hdarea.club",
+      "web_base_url": "https://hdarea.club",
+      "alternate_domains": [
+        "www.hdarea.co",
+        "www.hdarea.club"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/torrents.php",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "search",
+          "imdb": "search",
+          "page": "page",
+          "page_index_base": 0,
+          "category": "cat",
+          "sort": "sort",
+          "search_area_param": "search_area",
+          "search_area_keyword": "0",
+          "search_area_imdb": "4",
+          "static_params": {
+            "incldead": "0"
+          }
+        },
+        "html_parser_variant": "nexusphp_table",
+        "hybrid_json_fallback": false
+      },
+      "auth": {
+        "slot": "pt.hdarea.credentials",
+        "requirement": "cookie",
+        "mode": "cookie_only"
+      },
+      "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "hddolby",
+      "display_name": "HDDolby",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://api.hddolby.com",
+      "web_base_url": "https://www.hddolby.com",
+      "alternate_domains": [
+        "www.uhddolby.com"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v1/torrent/search",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "keyword",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "page_size",
+          "page_index_base": 1,
+          "category": "cat",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.hddolby.credentials",
+        "requirement": "cookie_or_api_key",
+        "mode": "api_key_or_cookie",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "hdwing",
+      "display_name": "HDWing",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "nexusphp_html_specialized",
+      "api_base_url": "https://hdwing.org",
+      "web_base_url": "https://hdwing.org",
+      "alternate_domains": [
+        "hdchina.org",
+        "hdchina.club"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/torrents.php",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "search",
+          "imdb": "search",
+          "page": "page",
+          "page_index_base": 0,
+          "category": "cat",
+          "sort": "sort",
+          "search_area_param": "search_area",
+          "search_area_keyword": "0",
+          "search_area_imdb": "4",
+          "static_params": {
+            "incldead": "0"
+          }
+        },
+        "html_parser_variant": "hdwing_list",
+        "hybrid_json_fallback": false
+      },
+      "auth": {
+        "slot": "pt.hdwing.credentials",
+        "requirement": "cookie",
+        "mode": "cookie_only"
+      },
+      "headers": {
+        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "20",
+        "tv": "13",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "hxpt",
+      "display_name": "HXPT (FluxTorrent)",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://api.hxpt.org",
+      "web_base_url": "https://hxpt.org",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v2/torrents/search",
+        "details_path_template": "/torrents/{id}",
+        "download_path_template": "/api/v2/torrents/{id}/download",
+        "query_params": {
+          "keyword": "q",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "limit",
+          "page_index_base": 1,
+          "category": "category",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.hxpt.credentials",
+        "requirement": "token_or_api_key",
+        "mode": "bearer_or_api_key",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "movie",
+        "tv": "tv",
+        "music": "music"
+      },
+      "sort_map": {
+        "default": "created_at",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1200,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "milkie",
+      "display_name": "Milkie",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "milkie_v1",
+      "api_base_url": "https://milkie.cc",
+      "web_base_url": "https://milkie.cc",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v1/torrents",
+        "details_path_template": "/browse/{id}",
+        "download_path_template": "/api/v1/torrents/{id}/torrent",
+        "query_params": {
+          "keyword": "query",
+          "page": "pi",
+          "limit": "ps",
+          "page_index_base": 0,
+          "category": "categories",
+          "sort": "oby"
+        }
+      },
+      "auth": {
+        "slot": "pt.milkie.credentials",
+        "requirement": "api_key",
+        "mode": "api_key_header",
+        "api_key_header": "x-milkie-auth"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "1",
+        "tv": "2",
+        "music": "3"
+      },
+      "sort_map": {
+        "default": "created",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1000,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "mteam",
+      "display_name": "M-Team (v2 Token-JSON API)",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "mteam_v2",
+      "api_base_url": "https://api.m-team.cc",
+      "web_base_url": "https://kp.m-team.cc",
+      "alternate_domains": [
+        "api.m-team.io"
+      ],
+      "endpoints": {
+        "search_method": "POST",
+        "search_path": "/api/torrent/search",
+        "details_path_template": "/detail/{id}",
+        "download_path_template": "/api/torrent/genDlToken?id={id}",
+        "query_params": {
+          "keyword": "keyword",
+          "page": "pageNumber",
+          "limit": "pageSize",
+          "page_index_base": 1,
+          "category": "mode",
+          "sort": "sortField"
+        }
+      },
+      "auth": {
+        "slot": "pt.mteam.credentials",
+        "requirement": "api_key",
+        "mode": "api_key_header",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      "category_map": {
+        "all": "normal",
+        "movie": "movie",
+        "tv": "tvshow",
+        "music": "normal"
+      },
+      "sort_map": {
+        "default": "CREATED_DATE",
+        "seeders": "SEEDERS",
+        "size": "SIZE"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "piggo",
+      "display_name": "PigGo",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://piggo.me",
+      "web_base_url": "https://piggo.me",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v1/torrents/search",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "search",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "limit",
+          "page_index_base": 1,
+          "category": "cat",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.piggo.credentials",
+        "requirement": "cookie_or_api_key",
+        "mode": "api_key_or_cookie",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "rousipro",
+      "display_name": "RousiPro",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://rousi.pro",
+      "web_base_url": "https://rousi.pro",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v1/torrents",
+        "details_path_template": "/torrent/{id}",
+        "download_path_template": "/api/v1/torrents/{id}/download",
+        "query_params": {
+          "keyword": "keyword",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "per_page",
+          "page_index_base": 1,
+          "category": "category",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.rousipro.credentials",
+        "requirement": "token_or_api_key",
+        "mode": "bearer_or_api_key",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "movie",
+        "tv": "tv",
+        "music": "music"
+      },
+      "sort_map": {
+        "default": "created_at",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "stageabove",
+      "display_name": "StageAbove",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://www.stageabove.top",
+      "web_base_url": "https://www.stageabove.top",
+      "alternate_domains": [
+        "www.ptskit.org"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/torrents/filter",
+        "details_path_template": "/torrents/{id}",
+        "download_path_template": "/torrents/download/{id}",
+        "query_params": {
+          "keyword": "name",
+          "imdb": "imdbId",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "perPage",
+          "page_index_base": 1,
+          "category": "categories",
+          "sort": "sortField"
+        }
+      },
+      "auth": {
+        "slot": "pt.stageabove.credentials",
+        "requirement": "api_key",
+        "mode": "api_key_header",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "1",
+        "tv": "2",
+        "music": "3"
+      },
+      "sort_map": {
+        "default": "created_at",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1200,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "sunnypt",
+      "display_name": "SunnyPT",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://sunnypt.top",
+      "web_base_url": "https://sunnypt.top",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/v1/torrents",
+        "details_path_template": "/details.php?id={id}",
+        "download_path_template": "/download.php?id={id}",
+        "query_params": {
+          "keyword": "keyword",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "limit",
+          "page_index_base": 1,
+          "category": "cat",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.sunnypt.credentials",
+        "requirement": "cookie_or_api_key",
+        "mode": "api_key_or_cookie",
+        "api_key_header": "x-api-key"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "4",
+        "seeders": "7",
+        "size": "5"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "torrentleech",
+      "display_name": "TorrentLeech",
+      "package_id": "org.exlany.pt-api-adapters-ext",
+      "protocol_family": "torrentleech_json",
+      "api_base_url": "https://www.torrentleech.org",
+      "web_base_url": "https://www.torrentleech.org",
+      "alternate_domains": [
+        "www.torrentleech.cc",
+        "www.torrentleech.me",
+        "www.tleechreload.org",
+        "www.tlgetin.cc"
+      ],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/torrents/browse/list",
+        "details_path_template": "/torrent/{id}",
+        "download_path_template": "/download/{id}/{filename}",
+        "query_params": {
+          "keyword": "query",
+          "imdb": "imdbID",
+          "page": "page",
+          "page_index_base": 1,
+          "category": "categories",
+          "sort": "orderby"
+        }
+      },
+      "auth": {
+        "slot": "pt.torrentleech.credentials",
+        "requirement": "cookie",
+        "mode": "cookie_only"
+      },
+      "headers": {
+        "Accept": "application/json",
+        "X-Requested-With": "XMLHttpRequest"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "1,8,9,11,12,13,14,15,29,37,43,47",
+        "tv": "2,26,27,32,44",
+        "music": "31"
+      },
+      "sort_map": {
+        "default": "added",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "yemapt",
+      "display_name": "YemaPT",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "nexusphp_json",
+      "api_base_url": "https://api.yemapt.org",
+      "web_base_url": "https://www.yemapt.org",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/torrent/fetch",
+        "details_path_template": "/#/torrent/detail/{id}",
+        "download_path_template": "/api/torrent/download/{id}",
+        "query_params": {
+          "keyword": "keyword",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "size",
+          "page_index_base": 1,
+          "category": "category",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.yemapt.credentials",
+        "requirement": "cookie_or_token",
+        "mode": "bearer_or_cookie"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "401",
+        "tv": "402",
+        "music": "408"
+      },
+      "sort_map": {
+        "default": "created_at",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    },
+    {
+      "site_id": "zhuque",
+      "display_name": "Zhuque (TNode)",
+      "package_id": "org.exlany.pt-api-adapters",
+      "protocol_family": "tnode_json",
+      "api_base_url": "https://zhuque.in",
+      "web_base_url": "https://zhuque.in",
+      "alternate_domains": [],
+      "endpoints": {
+        "search_method": "GET",
+        "search_path": "/api/torrent/list",
+        "details_path_template": "/torrent/info/{id}",
+        "download_path_template": "/api/torrent/download/{id}",
+        "query_params": {
+          "keyword": "keyword",
+          "imdb": "imdb",
+          "tmdb": "tmdb",
+          "page": "page",
+          "limit": "size",
+          "page_index_base": 1,
+          "category": "category",
+          "sort": "sort"
+        }
+      },
+      "auth": {
+        "slot": "pt.zhuque.credentials",
+        "requirement": "cookie_or_token",
+        "mode": "bearer_or_cookie",
+        "csrf_header": "X-Csrf-Token"
+      },
+      "headers": {
+        "Accept": "application/json"
+      },
+      "category_map": {
+        "all": "",
+        "movie": "501",
+        "tv": "502",
+        "music": "503"
+      },
+      "sort_map": {
+        "default": "id",
+        "seeders": "seeders",
+        "size": "size"
+      },
+      "rate_limit": {
+        "min_interval_ms": 1500,
+        "base_cooldown_secs": 2,
+        "max_cooldown_secs": 300
+      }
+    }
+  ]
+}

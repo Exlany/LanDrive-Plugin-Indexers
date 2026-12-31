@@ -1,0 +1,349 @@
+{
+  "sites": [
+    {
+      "id": "synthetic-nexusphp",
+      "name": "Synthetic NexusPHP Tracker",
+      "domain": "https://nexus.example.invalid/",
+      "url": "https://www.nexus.example.invalid/",
+      "ext_domains": [
+        "https://mirror.example.invalid/"
+      ],
+      "encoding": "UTF-8",
+      "public": false,
+      "parser": null,
+      "language": "zh",
+      "schema": "NexusHhanclub",
+      "media_type": null,
+      "result_num": 100,
+      "result_media_type": false,
+      "limit_interval": 60,
+      "limit_count": 12,
+      "limit_seconds": 3,
+      "timeout": 15,
+      "search": {
+        "paths": [
+          {
+            "path": "torrents.php",
+            "method": "get",
+            "type": "all"
+          },
+          {
+            "path": "music.php",
+            "method": "get",
+            "type": "music"
+          }
+        ],
+        "params": {
+          "search": "{keyword}",
+          "search_area": 4,
+          "search_mode": "{search_mode}",
+          "page": "{page}"
+        },
+        "batch": {
+          "delimiter": " ",
+          "space_replace": "+"
+        },
+        "imdbid_format": "{imdbid}"
+      },
+      "browse": {
+        "path": "torrents.php?page={page}",
+        "start": 0
+      },
+      "category": {
+        "field": null,
+        "delimiter": " ",
+        "param": "cat[]",
+        "movie": [
+          {
+            "id": 401,
+            "cat": "Movies",
+            "desc": "Movies/电影",
+            "param": null,
+            "value": 401,
+            "params": {}
+          }
+        ],
+        "tv": [
+          {
+            "id": 402,
+            "cat": "TV",
+            "desc": "TV Series/连续剧"
+          }
+        ],
+        "music": [
+          {
+            "id": 408,
+            "cat": "Music",
+            "desc": "Music/音乐"
+          }
+        ]
+      },
+      "torrents": {
+        "list": {
+          "selector": "table.torrents > tr:has(\"table.torrentname\")"
+        },
+        "fields": {
+          "id": {
+            "selector": "a[href*=\"details.php?id=\"]",
+            "attribute": "href",
+            "filters": [
+              {
+                "name": "re_search",
+                "args": [
+                  "id=(\\d+)",
+                  1
+                ]
+              }
+            ]
+          },
+          "title_default": {
+            "selector": "a[href*=\"details.php?id=\"]",
+            "attribute": "title",
+            "filters": [
+              {
+                "name": "strip"
+              }
+            ]
+          },
+          "title_optional": {
+            "selector": "span.sub",
+            "filters": [
+              {
+                "name": "replace",
+                "args": [
+                  ".",
+                  " "
+                ]
+              }
+            ]
+          },
+          "title": {
+            "text": "{{ fields.title_default | replace('.', ' ') }}{% if fields.title_optional %} [{{ fields.title_optional }}]{% endif %}"
+          },
+          "description": {
+            "selector": "table.torrentname > tr > td.embedded",
+            "contents": -1,
+            "remove": "a, img, b"
+          },
+          "details": {
+            "selector": "a[href*=\"details.php?id=\"]",
+            "attribute": "href",
+            "filters": [
+              {
+                "name": "appendleft",
+                "args": "/"
+              }
+            ]
+          },
+          "download": {
+            "selector": "a[href*=\"download.php?id=\"]",
+            "attribute": "href"
+          },
+          "imdbid": {
+            "selector": "a[href*=\"imdb.com/title/tt\"]",
+            "attribute": "href",
+            "filters": [
+              {
+                "name": "re_search",
+                "args": [
+                  "(tt[0-9]{7,10})",
+                  1
+                ]
+              }
+            ]
+          },
+          "size": {
+            "selector": "td.rowfollow:nth-child(5)"
+          },
+          "seeders": {
+            "selector": "td.rowfollow:nth-child(6)",
+            "filters": [
+              {
+                "name": "split",
+                "args": [
+                  "/",
+                  0
+                ]
+              }
+            ]
+          },
+          "leechers": {
+            "selector": "td.rowfollow:nth-child(7)"
+          },
+          "grabs": {
+            "selector": "td.rowfollow:nth-child(8)"
+          },
+          "date_added": {
+            "selector": "td.rowfollow:nth-child(4) > span[title]",
+            "attribute": "title",
+            "filters": [
+              {
+                "name": "dateparse"
+              }
+            ]
+          },
+          "date_elapsed": {
+            "selector": "td.rowfollow:nth-child(4)"
+          },
+          "downloadvolumefactor": {
+            "case": {
+              "img.pro_free": 0,
+              "img.pro_50pctdown": 0.5,
+              "*": 1
+            }
+          },
+          "uploadvolumefactor": {
+            "case": {
+              "img.pro_2up": 2,
+              "*": 1
+            }
+          },
+          "freedate": {
+            "selector": "span[title]",
+            "attribute": "title"
+          },
+          "labels": {
+            "selector": "span.tag"
+          },
+          "hit_and_run": {
+            "selector": "img.hitandrun"
+          },
+          "category": {
+            "selector": "td.rowfollow:nth-child(1) > a",
+            "attribute": "href",
+            "filters": [
+              {
+                "name": "querystring",
+                "args": "cat"
+              }
+            ]
+          }
+        }
+      },
+      "subtitles": {
+        "search": {
+          "paths": [
+            {
+              "path": "subtitles.php"
+            }
+          ],
+          "params": {}
+        },
+        "list": {
+          "selector": "table.subtitles > tr"
+        },
+        "fields": {
+          "title": {},
+          "download": {},
+          "language": {},
+          "language_icon": {},
+          "uploader": {},
+          "torrent_id": {},
+          "subtitle_id": {},
+          "file_name": {},
+          "report_url": {}
+        }
+      }
+    },
+    {
+      "id": "synthetic-field-cat",
+      "name": "Synthetic Field Category Tracker",
+      "domain": "https://fieldcat.example.invalid/",
+      "encoding": "UTF-8",
+      "public": false,
+      "schema": "NexusPhp",
+      "search": {
+        "paths": [
+          {
+            "path": "browse.php?c=M"
+          }
+        ],
+        "params": {
+          "search_field": "{keyword}",
+          "c": "M"
+        },
+        "imdbid_format": "imdb{imdbid_num}",
+        "batch": {
+          "delimiter": "+",
+          "space_replace": "+"
+        }
+      },
+      "category": {
+        "field": "search_field",
+        "delimiter": " cat:",
+        "movie": [
+          {
+            "id": "MoviesHD",
+            "cat": "Movies/HD"
+          }
+        ],
+        "tv": [
+          {
+            "id": "TVHD",
+            "cat": "TV/HD"
+          }
+        ]
+      },
+      "torrents": {
+        "list": {
+          "selector": "table#torrent_table > tr"
+        },
+        "fields": {
+          "title": {
+            "selector": "a.title"
+          },
+          "download": {
+            "selector": "a.dl",
+            "attribute": "href"
+          }
+        }
+      }
+    },
+    {
+      "id": "synthetic-rss-public",
+      "name": "Synthetic Public RSS",
+      "url": "https://rss.example.invalid/",
+      "encoding": "UTF-8",
+      "public": true,
+      "language": "en",
+      "result_media_type": true,
+      "search": {
+        "paths": [
+          {
+            "path": "rss/magnets.xml",
+            "method": "get",
+            "type": "all"
+          }
+        ],
+        "params": {
+          "q": "{keyword}"
+        }
+      },
+      "category": {
+        "movie": [
+          {
+            "id": "anime",
+            "cat": "Anime"
+          }
+        ]
+      }
+    },
+    {
+      "id": "synthetic-mtorrent-api",
+      "name": "Synthetic mTorrent API",
+      "domain": "https://api-tracker.example.invalid/",
+      "encoding": "UTF-8",
+      "public": false,
+      "parser": "mTorrent",
+      "schema": "MTorrent",
+      "category": {
+        "movie": [
+          {
+            "id": "401",
+            "cat": "Movies"
+          }
+        ]
+      }
+    }
+  ]
+}

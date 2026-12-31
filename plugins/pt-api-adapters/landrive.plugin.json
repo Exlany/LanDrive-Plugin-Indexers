@@ -1,0 +1,168 @@
+{
+  "manifest_version": 1,
+  "plugin_id": "org.exlany.pt-api-adapters",
+  "publisher_id": "org.exlany",
+  "version": "0.1.0",
+  "host_api_major": 1,
+  "metadata": {
+    "name": {
+      "en": "PT Specialized API Adapters (Core JSON/API)",
+      "zh-Hans": "PT 专用 API 站点适配器（核心 JSON/API 组）"
+    },
+    "description": {
+      "en": "Clean-room pure Rust managed native process plugin providing L2/L3 JSON and Token API adapters for 8 private trackers (mteam, zhuque, hddolby, rousipro, piggo, sunnypt, yemapt, hxpt) with sealed credential slots and zero embedded secrets.",
+      "zh-Hans": "洁净室纯 Rust 受管原生插件，为 8 个核心 JSON/Token API PT 站点（mteam、zhuque、hddolby、rousipro、piggo、sunnypt、yemapt、hxpt）提供 L2/L3 适配器，仅通过宿主加密槽位读取凭据，零内置密钥。"
+    },
+    "authors": [
+      "Exlany"
+    ],
+    "license": "Apache-2.0",
+    "icon": {
+      "kind": "svg",
+      "path": "assets/icon.svg"
+    }
+  },
+  "runtime": {
+    "kind": "managed-native-process",
+    "protocol": "stdio-framed-jsonrpc-v1",
+    "targets": [
+      {
+        "os": "windows",
+        "arch": "x86_64",
+        "entry": "bin/windows-x86_64/landrive-plugin-pt-api-adapters.exe",
+        "sha256": "a38b7a875f9db1a3be7e7be92d780d34901182ec68e7d098ace44b897fed161c",
+        "byte_length": 1666560
+      }
+    ]
+  },
+  "provides": [
+    {
+      "id": "media.subscription-backend@1",
+      "feature_id": "pt_api_adapters",
+      "input_schema": "schemas/subscription-backend.input.schema.json",
+      "output_schema": "schemas/subscription-backend.output.schema.json",
+      "effect": "observe",
+      "error_codes": [
+        "invalid_input",
+        "not_configured",
+        "auth_failed",
+        "not_found",
+        "rate_limited",
+        "upstream_unavailable",
+        "invalid_response",
+        "timeout",
+        "cancelled"
+      ]
+    }
+  ],
+  "egress_allowlist": [
+    {
+      "domain": "api.hddolby.com",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "api.hxpt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "api.m-team.cc",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "api.yemapt.org",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "piggo.me",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "rousi.pro",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "sunnypt.top",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    },
+    {
+      "domain": "zhuque.in",
+      "port": 443,
+      "purpose": "search_and_fetch"
+    }
+  ],
+  "sealed_state": {
+    "max_keys": 16,
+    "max_value_bytes": 8192,
+    "max_total_bytes": 65536
+  },
+  "resources": {
+    "memory_bytes": 67108864,
+    "deadline_ms": 20000,
+    "max_input_bytes": 131072,
+    "max_output_bytes": 1048576,
+    "max_concurrency": 2,
+    "min_interval_ms": 1000
+  },
+  "config_schema": "schemas/config.schema.json",
+  "features": [
+    {
+      "id": "pt_api_adapters",
+      "display": {
+        "en": "PT Specialized API Adapters (Core JSON/API)",
+        "zh-Hans": "PT 专用 API 站点适配器（核心 JSON/API 组）"
+      },
+      "commercial": {
+        "kind": "free"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "kind": "settings-help",
+      "id": "sealed_credentials_help",
+      "feature_id": "pt_api_adapters",
+      "title": {
+        "zh": "加密凭据槽位",
+        "en": "Sealed Credentials"
+      },
+      "body": {
+        "zh": "凭据按站点从宿主加密槽位按需读取，插件零明文存储。",
+        "en": "Per-site credentials are read from host encrypted slots with zero stored secrets."
+      }
+    },
+    {
+      "kind": "settings-form",
+      "id": "adapter_options",
+      "feature_id": "pt_api_adapters",
+      "title": {
+        "zh": "请求选项",
+        "en": "Request Options"
+      },
+      "fields": [
+        {
+          "kind": "integer",
+          "property": "min_interval_ms",
+          "label": {
+            "zh": "单站间隔(毫秒)",
+            "en": "Per-Site Interval (ms)"
+          }
+        },
+        {
+          "kind": "toggle",
+          "property": "prefer_freeleech",
+          "label": {
+            "zh": "优先免费种子",
+            "en": "Prefer Freeleech"
+          }
+        }
+      ]
+    }
+  ]
+}

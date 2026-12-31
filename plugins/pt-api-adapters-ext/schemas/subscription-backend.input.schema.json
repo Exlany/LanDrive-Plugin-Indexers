@@ -1,0 +1,57 @@
+{
+  "title": "media.subscription-backend@1 Input Schema (PT Specialized API Adapters Extended)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "enum": [
+        "colapt",
+        "haidan",
+        "hdarea",
+        "hdwing",
+        "milkie",
+        "stageabove",
+        "torrentleech"
+      ]
+    },
+    "keyword": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "imdb_id": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 14
+    },
+    "tmdb_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+    },
+    "media_type": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 16,
+      "enum": [
+        "all",
+        "movie",
+        "tv",
+        "music"
+      ]
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "catalog_sha256": "ac0f37ae74001d91880570ae028a4d423620beab5af586ac0927b2a855886df6",
+  "min_engine_version": "0.1.0",
+  "pack_revision": "jackett-8246eb78bfb5-all",
+  "schema_version": 1,
+  "sealed_pack": {
+    "byte_length": 130805,
+    "file": "pack/sealed-rules.v1.bin",
+    "format": "ldpk1-aes256gcm",
+    "key_id": "k1",
+    "plaintext_sha256": "bcb4f001a17b8a76528c3cb1fa21aa3da64f4247b32c8899d93aa05bb0b9abf2",
+    "sha256": "d2b03938130568fb57cd691511cd750f741123b0622c9a7d65209af7478d90b2",
+    "site_count": 54
+  },
+  "site_count": 567
+}

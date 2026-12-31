@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PT Sites Declarative Pack Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enabled_site_ids": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+      },
+      "description": "Explicitly enabled site IDs from the verified SitePackCatalog v1."
+    },
+    "min_interval_secs": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 3600,
+      "default": 3,
+      "description": "Minimum spacing in seconds between requests per site quota group."
+    },
+    "prefer_freeleech": {
+      "type": "boolean",
+      "default": false,
+      "description": "Prefer freeleech candidates during subscription matching."
+    }
+  }
+}

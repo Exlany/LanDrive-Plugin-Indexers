@@ -1,0 +1,37 @@
+{
+  "title": "PT Specialized API Adapters (Core JSON/API) Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enabled_site_ids": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "enum": [
+          "hddolby",
+          "hxpt",
+          "mteam",
+          "piggo",
+          "rousipro",
+          "sunnypt",
+          "yemapt",
+          "zhuque"
+        ]
+      },
+      "description": "Subset of core JSON/API specialized PT site IDs enabled for queries."
+    },
+    "min_interval_ms": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 60000,
+      "description": "Minimum per-site spacing in milliseconds between consecutive outbound HTTPS requests (default 1000)."
+    },
+    "prefer_freeleech": {
+      "type": "boolean",
+      "description": "Sort freeleech and promotional candidates ahead of standard releases."
+    }
+  }
+}

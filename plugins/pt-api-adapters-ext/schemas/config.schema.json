@@ -1,0 +1,36 @@
+{
+  "title": "PT Specialized API Adapters (Extended HTML/Session/API) Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enabled_site_ids": {
+      "type": "array",
+      "maxItems": 7,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "enum": [
+          "colapt",
+          "haidan",
+          "hdarea",
+          "hdwing",
+          "milkie",
+          "stageabove",
+          "torrentleech"
+        ]
+      },
+      "description": "Subset of extended HTML/session/API specialized PT site IDs enabled for queries."
+    },
+    "min_interval_ms": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 60000,
+      "description": "Minimum per-site spacing in milliseconds between consecutive outbound HTTPS requests (default 1000)."
+    },
+    "prefer_freeleech": {
+      "type": "boolean",
+      "description": "Sort freeleech and promotional candidates ahead of standard releases."
+    }
+  }
+}

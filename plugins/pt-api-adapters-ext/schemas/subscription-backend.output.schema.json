@@ -1,0 +1,301 @@
+{
+  "title": "media.subscription-backend@1 Output Schema (PT Specialized API Adapters Extended)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "site_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "protocol_family": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_id",
+          "torrent_id",
+          "title",
+          "size_bytes",
+          "seeders",
+          "leechers",
+          "download_percent",
+          "upload_percent",
+          "download_factor",
+          "upload_factor",
+          "hit_and_run"
+        ],
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "torrent_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seeders": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "leechers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "download_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "upload_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "download_factor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "upload_factor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "hit_and_run": {
+            "type": "boolean"
+          },
+          "imdb_id": {
+            "type": "string",
+            "minLength": 9,
+            "maxLength": 14
+          },
+          "tmdb_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "download_url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "details_url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "published_at": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32,
+      "enum": [
+        "ready",
+        "not_configured",
+        "rate_limited",
+        "degraded"
+      ]
+    },
+    "plugin_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "plugin_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "protocol": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "supported_site_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "configured_site_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "supported_sites": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_id",
+          "display_name",
+          "protocol_family",
+          "primary_host",
+          "credential_slot",
+          "configured"
+        ],
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "protocol_family": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "primary_host": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 253
+          },
+          "credential_slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "configured": {
+            "type": "boolean"
+          },
+          "cooldown_remaining_secs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3600
+          }
+        }
+      }
+    },
+    "egress_proxy_mode": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "pacing_min_interval_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "adapters": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "site_id",
+          "display_name",
+          "protocol_family",
+          "api_host",
+          "web_host",
+          "allowed_hosts",
+          "credential_slot",
+          "min_interval_ms"
+        ],
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "protocol_family": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "api_host": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 253
+          },
+          "web_host": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 253
+          },
+          "allowed_hosts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 253
+            }
+          },
+          "credential_slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "min_interval_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 60000
+          }
+        }
+      }
+    }
+  }
+}
